@@ -18,6 +18,7 @@ import {
   warmUpApi,
 } from "@/lib/api/client";
 import { useMockMode } from "@/lib/useMockMode";
+import { DEMO_EMAIL } from "@/lib/useSession";
 import { useLocale, useT } from "@/lib/i18n/useT";
 import { useApiErrorMessage } from "@/lib/i18n/useApiError";
 import SessionExpiredBanner from "@/components/SessionExpiredBanner";
@@ -29,7 +30,6 @@ import Link from "next/link";
 
 // Cuenta publica de solo lectura sembrada por el backend (DemoDataSeeder),
 // para que cualquiera pueda echar un vistazo sin registrarse.
-const DEMO_EMAIL = "demo@financetracker.app";
 const DEMO_PASSWORD = "Demo1234!"; // gitleaks:allow
 
 export default function LoginPage() {

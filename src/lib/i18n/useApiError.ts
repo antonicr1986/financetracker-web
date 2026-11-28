@@ -14,6 +14,7 @@ const SERVER_CODES = new Set([
   "category_type_mismatch",
   "category_has_transactions",
   "demo_read_only",
+  "demo_account",
   "too_many_requests",
   "password_breached",
   "invalid_mfa_code",

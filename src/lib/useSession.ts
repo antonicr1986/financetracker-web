@@ -31,6 +31,27 @@ export function accountHasPassword(rawUser: string | null): boolean {
   }
 }
 
+/** Correo de la cuenta de demostracion, de credenciales publicas (ver login). */
+export const DEMO_EMAIL = "demo@financetracker.app";
+
+/**
+ * Si la sesion guardada es la de la cuenta demo, que comparten todos los
+ * visitantes: hay acciones que no tienen sentido en ella.
+ */
+export function isDemoAccount(rawUser: string | null): boolean {
+  if (!rawUser) return false;
+  try {
+    return String(JSON.parse(rawUser).email ?? "").toLowerCase() === DEMO_EMAIL;
+  } catch {
+    return false;
+  }
+}
+
+export function useIsDemoAccount(): boolean {
+  const raw = useSyncExternalStore(subscribeToSession, getStoredUserRaw, () => null);
+  return isDemoAccount(raw);
+}
+
 export function useHasOwnPassword(): boolean {
   const raw = useSyncExternalStore(subscribeToSession, getStoredUserRaw, () => null);
   return accountHasPassword(raw);

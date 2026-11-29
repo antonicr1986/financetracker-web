@@ -22,9 +22,10 @@ const themeScript = `
  * ejecutara al renderizar en cliente; con useServerInsertedHTML se cuela en el
  * stream de SSR y sigue bloqueando antes del primer pintado.
  */
-export default function ThemeScript() {
+export default function ThemeScript({ nonce }: { nonce?: string }) {
+  // Con el nonce de la peticion: la CSP no deja ejecutar scripts inline sin el.
   useServerInsertedHTML(() => (
-    <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
   ));
 
   return null;

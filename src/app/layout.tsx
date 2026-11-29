@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import ThemeScript from "./theme-script";
 import HtmlLang from "@/components/HtmlLang";
@@ -47,7 +48,11 @@ export const metadata: Metadata = {
 };
 
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Nonce de esta peticion (ver src/proxy.ts). Leer las cabeceras hace que las
+  // paginas se generen en cada peticion, que es lo que necesita el nonce.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html
       lang="es"
@@ -55,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-slate-200 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <ThemeScript />
+        <ThemeScript nonce={nonce} />
         <HtmlLang />
         <UpdateRequiredBanner />
         {children}

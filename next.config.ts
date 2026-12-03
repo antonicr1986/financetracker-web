@@ -19,6 +19,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Sin cabecera "X-Powered-By: Next.js": no revela la tecnologia del servidor
+  // (alerta 10037 de OWASP ZAP).
+  poweredByHeader: false,
   // Version de la web, la de package.json: cada pestana la lleva desde que se
   // cargo y el cliente la envia a la API (X-Client-Version). Se sube solo antes
   // de activar un cambio que rompa versiones antiguas.

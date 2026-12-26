@@ -114,6 +114,21 @@ Cuenta de demostración, botón incluido en la pantalla de acceso:
    redirige: eso está pendiente, en el manejo de errores de `request()`.
    Detalle completo en `claude/session-expiration-handling.md` del proyecto.
 
+## CI/CD: el espejo en Azure DevOps
+
+`mirror-azure.yml` copia el repo a Azure Repos en cada push de rama o tag, al
+borrar una rama o a mano (`workflow_dispatch`).
+
+- **Los runs grises (*skipped*) de `dependabot[bot]` son normales, no un fallo.**
+  Al fusionar o cerrar un PR, Dependabot borra su rama. Eso dispara el evento
+  `delete`, que no admite filtros de rama, y el `if` del job lo salta.
+- **Los cambios de Dependabot llegan a Azure con `main`**, en el mirror que se
+  lanza al fusionar el PR.
+- **Puede aparecer alguna rama `dependabot/*` en Azure.** Sus pushes no lanzan
+  el mirror, pero cada copia incluye todas las ramas que haya en GitHub en ese
+  momento. Es inofensivo: al borrarla en GitHub, desaparece de Azure con el
+  siguiente mirror.
+
 ## Antes de pushear
 
 ```bash
